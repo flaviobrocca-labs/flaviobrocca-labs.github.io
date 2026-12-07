@@ -131,9 +131,9 @@
 
 <script>
 // Cambiar a true cuando Polar esté activo y validado con el contador.
-const VENTA_HABILITADA = false;
+const VENTA_HABILITADA = true;
 // Link de compra: ver ENLACES_CANAL.md. No publicarlo hasta habilitar la venta.
-const LINK_POLAR = "";
+const LINK_POLAR = "https://buy.polar.sh/polar_cl_BkKmr6lRJ28WOPTMFmEcTW7iTPkR7MWr2u3Us1kWNVp";
 const b = document.getElementById("btn-compra");
 if (VENTA_HABILITADA && LINK_POLAR) { b.href = LINK_POLAR; }
 else { b.textContent = "Disponible muy pronto"; b.classList.add("off"); b.removeAttribute("href"); }
