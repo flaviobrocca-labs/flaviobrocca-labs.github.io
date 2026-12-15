@@ -23,7 +23,7 @@
   </div>
   <div class="buy">
     <div class="price">USD 500<small>Pago único · una licencia por organización</small></div>
-    <a id="btn-compra" class="btn" href="#">Comprar el Laboratorio</a>
+    <a id="btn-compra" class="btn" href="#" data-goatcounter-click="laboratorio-comprar">Comprar el Laboratorio</a>
     <a class="btn sec" href="#incluye">Ver el alcance</a>
   </div>
   <p class="note" id="nota-compra" style="margin-top:14px">El pago lo procesa Polar, que puede sumar impuestos según tu país. Antes de comprar, leé el alcance técnico.</p>
@@ -137,5 +137,6 @@ const b = document.getElementById("btn-compra");
 if (VENTA_HABILITADA && LINK_POLAR) { b.href = LINK_POLAR; }
 else { b.textContent = "Disponible muy pronto"; b.classList.add("off"); b.removeAttribute("href"); }
 </script>
+<script data-goatcounter="https://flaviobrocca-labs.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
