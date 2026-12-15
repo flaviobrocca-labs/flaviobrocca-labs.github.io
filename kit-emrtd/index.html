@@ -3,30 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kit eMRTD Reader · Lectura y verificación del chip de documentos ICAO 9303</title>
-<meta name="description" content="Kit de inicio: app Android (Flutter) que lee el chip NFC de un DNI o pasaporte ICAO 9303 por BAC o PACE, y servidor en Docker con autenticación pasiva. Código fuente, bitácora y documentación. USD 500, pago único.">
+<title>Laboratorio eMRTD · Prueba de concepto (PoC) · Lectura y verificación del chip ICAO 9303</title>
+<meta name="description" content="Laboratorio eMRTD, prueba de concepto (PoC): app Android (Flutter) que lee el chip NFC de un DNI o pasaporte ICAO 9303 por BAC o PACE, y servidor en Docker con autenticación pasiva. Código fuente, bitácora y documentación. USD 500, pago único.">
 <link rel="stylesheet" href="../assets/estilo.css">
 </head>
 <body>
 
 <div class="nav"><div class="wrap">
   <a href="../">Flavio Brocca Labs</a>
-  <div class="links"><a href="#incluye">Qué incluye</a><a href="#compra">Cómo se compra</a><a href="#reembolsos">Reembolsos</a></div>
+  <div class="links"><a href="#incluye">Alcance</a><a href="#compra">Cómo se compra</a><a href="#reembolsos">Reembolsos</a></div>
 </div></div>
 
 <header class="hero"><div class="wrap">
-  <div class="kicker">Kit de inicio · Onboarding seguro, bloque 1</div>
-  <h1>Kit eMRTD Reader: leer y verificar el chip de un DNI o pasaporte electrónico</h1>
-  <p class="lead">El prototipo completo de la serie de YouTube: una app Android que lee el chip por NFC (BAC o PACE) y un servidor en Docker que verifica la autenticidad de lo leído con autenticación pasiva. Con la bitácora de cómo se construyó.</p>
+  <div class="kicker">Laboratorio · Prueba de concepto (PoC) · Onboarding seguro, bloque 1</div>
+  <h1>Laboratorio eMRTD: leer y verificar el chip de un DNI o pasaporte electrónico</h1>
+  <p class="lead">La prueba de concepto completa de la serie de YouTube: una app Android que lee el chip por NFC (BAC o PACE) y un servidor en Docker que verifica la autenticidad de lo leído con autenticación pasiva. Con la bitácora de cómo se construyó.</p>
   <div class="chips">
     <span class="chip">ICAO 9303</span><span class="chip">Flutter · Android · NFC</span><span class="chip">FastAPI · Docker</span><span class="chip">BAC · PACE</span><span class="chip">Passive Authentication</span>
   </div>
   <div class="buy">
     <div class="price">USD 500<small>Pago único · una licencia por organización</small></div>
-    <a id="btn-compra" class="btn" href="#">Comprar el kit</a>
-    <a class="btn sec" href="#incluye">Ver qué incluye</a>
+    <a id="btn-compra" class="btn" href="#">Comprar el Laboratorio</a>
+    <a class="btn sec" href="#incluye">Ver el alcance</a>
   </div>
-  <p class="note" id="nota-compra" style="margin-top:14px">El pago lo procesa Polar, que puede sumar impuestos según tu país. Antes de comprar, leé qué incluye y qué no.</p>
+  <p class="note" id="nota-compra" style="margin-top:14px">El pago lo procesa Polar, que puede sumar impuestos según tu país. Antes de comprar, leé el alcance técnico.</p>
 </div></header>
 
 <main>
@@ -34,7 +34,7 @@
 <section><div class="wrap">
   <div class="kicker">Para qué sirve</div>
   <h2>No es un tutorial: es el trabajo ya hecho</h2>
-  <p>Llegar a una lectura confiable del chip lleva semanas: elegir librerías, pelearse con NFC en Android, entender el EF.SOD, convertir una foto en JPEG2000 y armar la verificación de firmas. Este kit es ese recorrido resuelto, <b>entre 80 y 120 horas de trabajo</b>, con cada decisión y cada problema documentados.</p>
+  <p>Llegar a una lectura confiable del chip lleva semanas: elegir librerías, pelearse con NFC en Android, entender el EF.SOD, convertir una foto en JPEG2000 y armar la verificación de firmas. Este Laboratorio es ese recorrido resuelto, <b>entre 80 y 120 horas de trabajo</b>, con cada decisión y cada problema documentados.</p>
   <div class="grid3">
     <div class="card"><h3>Evaluar la tecnología</h3><p class="sub" style="margin:0">Ver con un documento real qué se puede leer, qué se puede verificar y qué no, antes de comprometer un proyecto.</p></div>
     <div class="card"><h3>Mostrarla a un cliente</h3><p class="sub" style="margin:0">Una demo que funciona en un teléfono, con el resultado de la verificación en pantalla y en JSON.</p></div>
@@ -44,28 +44,27 @@
 
 <section id="incluye"><div class="wrap">
   <div class="kicker">Antes de comprar</div>
-  <h2>Qué incluye y qué no</h2>
+  <h2>Alcance técnico</h2>
   <div class="grid2">
     <div class="card ok">
       <h3>✓ Incluye</h3>
       <ul>
         <li><b>App Android (Flutter + <span class="mono">dmrtd</span>):</b> conexión NFC, negociación BAC o PACE según lo que anuncia el chip (<span class="mono">EF.CardAccess</span>), lectura de DG1 (datos), DG2 (foto) y EF.SOD, resultado en JSON.</li>
         <li><b>Servidor (Python/FastAPI en Docker, <span class="mono">pymrtd</span>):</b> autenticación pasiva completa (hashes, firmante DSC, firma y cadena hasta el CSCA), conversión de la foto JPEG2000 → JPEG y lista de los DG declarados en el SOD (indica, por ejemplo, si el documento soporta autenticación activa).</li>
-        <li><b>Bitácora:</b> cronología, tiempo invertido, decisiones y 13 problemas resueltos.</li>
+        <li><b>Bitácora:</b> cronología, tiempo invertido, decisiones y 13 problemas reales resueltos, con su causa y su solución. Por ejemplo: la antena NFC y el "Polling tag timeout", la foto del chip en JPEG2000, el HTTP sin cifrar bloqueado desde Android 9 (API 28) y la licencia de <span class="mono">dmrtd</span>, que es LGPL-3.0 y no Apache 2.0.</li>
         <li><b>Documentación:</b> el protocolo por dentro, del prototipo a producción (componente por componente) y guía de escalabilidad.</li>
         <li><b>Licencia comercial por organización:</b> uso en proyectos propios y de clientes, sin límite de proyectos.</li>
       </ul>
     </div>
     <div class="card no">
-      <h3>✗ No incluye</h3>
+      <h3>Fuera del alcance, por diseño</h3>
       <ul>
-        <li><b>Autenticación activa ni del chip</b> (DG15 / DG14): son las que detectan un chip clonado.</li>
-        <li><b>Certificados raíz (CSCA) reales:</b> el trust store viene vacío. Sin el CSCA del país, el resultado es "no válido" con el motivo, aunque hashes y firma estén bien.</li>
-        <li><b>Huellas e iris</b> (DG3 / DG4): requieren Extended Access Control con certificados del emisor.</li>
-        <li><b>Lectura de la MRZ con la cámara:</b> los tres datos para abrir el chip se tipean.</li>
-        <li><b>TLS, autenticación y límites</b> en el servidor: corre en red local por HTTP.</li>
-        <li><b>iOS.</b></li>
-        <li><b>Soporte ni implementación:</b> el kit se entrega tal cual.</li>
+        <li><b>Trust store configurable, sin certificados precargados:</b> los certificados raíz (CSCA) los cargás vos desde una fuente oficial que controlás. Sin el CSCA del país, el resultado es "no válido" con el motivo, aunque hashes y firma estén bien.</li>
+        <li><b>Entrada manual de la MRZ:</b> los tres datos para abrir el chip se tipean, para aislar la capa NFC y criptográfica.</li>
+        <li><b>TLS, autenticación y límites</b> a cargo de tu infraestructura: el servidor corre en red local por HTTP.</li>
+        <li><b>Huellas e iris</b> (DG3 / DG4): requieren Extended Access Control con certificados que solo otorga el país emisor.</li>
+        <li><b>Detección de clones (autenticación activa):</b> será desarrollada en un video especial próximamente.</li>
+        <li><b>Sistema operativo:</b> Android, probado en un teléfono real.</li>
       </ul>
     </div>
   </div>
@@ -74,14 +73,14 @@
 
 <section><div class="wrap">
   <div class="kicker">Requisitos</div>
-  <h2>Qué necesitás</h2>
+  <h2>Requisitos de entorno</h2>
   <table>
     <tr><th style="width:34%">Requisito</th><th>Detalle</th></tr>
     <tr><td><b>Teléfono Android con NFC</b></td><td>Físico: el emulador no puede leer un chip.</td></tr>
     <tr><td><b>Docker</b></td><td>Para el servidor (o Python 3.12+ sin Docker).</td></tr>
     <tr><td><b>Flutter SDK ≥ 3.24</b></td><td>Para compilar la app.</td></tr>
     <tr><td><b>Un documento ICAO 9303 con chip</b></td><td>DNI electrónico o pasaporte.</td></tr>
-    <tr><td><b>Cuenta de GitHub</b></td><td>El kit es un repositorio privado: el acceso llega como invitación a tu cuenta.</td></tr>
+    <tr><td><b>Cuenta de GitHub</b></td><td>El Laboratorio es un repositorio privado: el acceso llega como invitación a tu cuenta.</td></tr>
   </table>
 </div></section>
 
@@ -94,31 +93,31 @@
     <li><b>Aceptás la invitación</b> al repositorio privado <span class="mono">flaviobrocca-labs/kit-emrtd-reader</span>, que llega por correo y en GitHub. Tenés acceso de lectura: lo clonás y trabajás en tu propia copia.</li>
   </ol>
   <h3>Licencia, en corto</h3>
-  <p>Una licencia por organización: tu equipo puede usar el código en proyectos propios y de clientes, sin límite de proyectos. No se permite revender ni redistribuir el kit como tal (por ejemplo, publicarlo en otro repositorio o venderlo). Las librerías <span class="mono">dmrtd</span> y <span class="mono">pymrtd</span> se usan sin modificar bajo LGPL-3.0, con licencia comercial alternativa de sus autores para distribución masiva. El texto completo está en el <span class="mono">LICENSE.md</span> del repositorio.</p>
+  <p>Una licencia por organización: tu equipo puede usar el código en proyectos propios y de clientes, sin límite de proyectos. No se permite revender ni redistribuir el Laboratorio como tal (por ejemplo, publicarlo en otro repositorio o venderlo). Las librerías <span class="mono">dmrtd</span> y <span class="mono">pymrtd</span> se usan sin modificar bajo LGPL-3.0, con licencia comercial alternativa de sus autores para distribución masiva. El texto completo está en el <span class="mono">LICENSE.md</span> del repositorio.</p>
 </div></section>
 
 <section><div class="wrap">
   <div class="kicker">Preguntas frecuentes</div>
   <h2>Preguntas frecuentes</h2>
   <details><summary>¿Funciona con documentos de cualquier país?</summary><p>Con cualquier documento que cumpla ICAO 9303 (pasaportes electrónicos y DNI con chip compatibles). Se probó con documentos reales de Argentina y Paraguay. Para que la verificación dé "válido", tenés que cargar el certificado raíz (CSCA) del país emisor.</p></details>
-  <details><summary>¿Puedo usarlo en un proyecto para un cliente?</summary><p>Sí. La licencia permite usarlo en proyectos propios y de clientes. Lo que no se permite es revender o redistribuir el kit en sí.</p></details>
+  <details><summary>¿Puedo usarlo en un proyecto para un cliente?</summary><p>Sí. La licencia permite usarlo en proyectos propios y de clientes. Lo que no se permite es revender o redistribuir el Laboratorio en sí.</p></details>
   <details><summary>Somos varias personas, ¿cuántas licencias necesitamos?</summary><p>Una por organización. La invitación al repositorio llega a una cuenta de GitHub; desde ahí, tu equipo trabaja con su copia.</p></details>
-  <details><summary>¿Incluye soporte o actualizaciones?</summary><p>No incluye soporte ni implementación. Si publico correcciones en el repositorio, las ves con el mismo acceso, pero no hay un compromiso de actualizaciones.</p></details>
-  <details><summary>¿Detecta un documento clonado?</summary><p>No. La autenticación pasiva prueba que los datos no fueron alterados y que los firmó el emisor, pero no distingue una copia exacta del chip. Para eso hace falta autenticación activa o del chip, que el kit no implementa; la documentación explica cómo encararla y el servidor ya te dice si el documento la soporta.</p></details>
-  <details><summary>¿Es lo mismo que se ve en los videos?</summary><p>Sí: es el prototipo de la serie "Onboarding seguro". Los videos explican cómo funciona; el kit es el código para usarlo.</p></details>
+  <details><summary>¿Incluye soporte o actualizaciones?</summary><p>El Laboratorio se entrega tal cual, sin soporte ni servicio de implementación: la bitácora y la documentación están pensadas para que tu equipo avance solo. Si publico correcciones en el repositorio, las ves con el mismo acceso, pero no hay un compromiso de actualizaciones.</p></details>
+  <details><summary>¿Detecta un documento clonado?</summary><p>No. La autenticación pasiva prueba que los datos no fueron alterados y que los firmó el emisor, pero no distingue una copia exacta del chip. Para eso hace falta autenticación activa o del chip, que esta versión no implementa: la voy a desarrollar en un video especial. El servidor ya te dice si el documento la soporta (DG15 declarado en el SOD).</p></details>
+  <details><summary>¿Es lo mismo que se ve en los videos?</summary><p>Sí: es el prototipo de la serie "Onboarding seguro". Los videos explican cómo funciona; el Laboratorio es el código para usarlo.</p></details>
 </div></section>
 
 <section id="reembolsos"><div class="wrap">
   <div class="kicker">Política de reembolso</div>
   <h2>Reembolsos</h2>
-  <p>El kit es código fuente que se puede copiar en cuanto se accede, por eso el reembolso no es por cambio de opinión. Es una garantía de que el kit hace lo que esta página describe.</p>
+  <p>El Laboratorio es código fuente que se puede copiar en cuanto se accede, por eso el reembolso no es por cambio de opinión. Es una garantía de que el Laboratorio hace lo que esta página describe.</p>
   <table>
     <tr><th style="width:34%"></th><th>Detalle</th></tr>
     <tr><td><b>Plazo</b></td><td>14 días desde la compra.</td></tr>
-    <tr><td><b>Corresponde si…</b></td><td>El kit no hace lo que se describe en "Incluye" usando los requisitos indicados (por ejemplo, el servidor no levanta, la app no compila o no lee un documento ICAO 9303 compatible), y el problema no se resuelve con la documentación y las indicaciones que te envíe.</td></tr>
-    <tr><td><b>No corresponde si…</b></td><td>Cambiaste de opinión; esperabas algo de la lista "No incluye"; o el teléfono no tiene NFC o su NFC no permite leer documentos (IsoDep).</td></tr>
-    <tr><td><b>Cómo pedirlo</b></td><td>Escribí a <a href="mailto:flaviobrocca@gmail.com?subject=Kit%20eMRTD%20Reader%20-%20reembolso"><b>flaviobrocca@gmail.com</b></a> con el número de orden de Polar y una descripción del problema (qué paso falla y qué mensaje aparece).</td></tr>
-    <tr><td><b>Qué pasa al reembolsar</b></td><td>Se devuelve el pago por Polar, se quita el acceso al repositorio y termina la licencia: tenés que borrar las copias del kit.</td></tr>
+    <tr><td><b>Corresponde si…</b></td><td>El Laboratorio no hace lo que se describe en "Incluye" usando los requisitos indicados (por ejemplo, el servidor no levanta, la app no compila o no lee un documento ICAO 9303 compatible), y el problema no se resuelve con la documentación y las indicaciones que te envíe.</td></tr>
+    <tr><td><b>No corresponde si…</b></td><td>Cambiaste de opinión; esperabas algo de la lista "Fuera del alcance"; o el teléfono no tiene NFC o su NFC no permite leer documentos (IsoDep).</td></tr>
+    <tr><td><b>Cómo pedirlo</b></td><td>Escribí a <a href="mailto:flaviobrocca@gmail.com?subject=Laboratorio%20eMRTD%20-%20reembolso"><b>flaviobrocca@gmail.com</b></a> con el número de orden de Polar y una descripción del problema (qué paso falla y qué mensaje aparece).</td></tr>
+    <tr><td><b>Qué pasa al reembolsar</b></td><td>Se devuelve el pago por Polar, se quita el acceso al repositorio y termina la licencia: tenés que borrar las copias del Laboratorio.</td></tr>
   </table>
   <p class="sub">Esta política no limita los derechos del consumidor que la ley de tu país no permita renunciar.</p>
 </div></section>
