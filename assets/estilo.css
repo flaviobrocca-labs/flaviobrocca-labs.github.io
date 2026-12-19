@@ -68,3 +68,14 @@ details p{margin:10px 0 0}
 .res .btn.dark{background:var(--navy);color:#fff}
 footer{background:var(--navy);color:#aab6d3;font-size:14px;padding:30px 0}
 footer a{color:#dbe4f7}
+
+/* Botones del inicio (19/12): en fila en computadora, apilados a todo el ancho en el celular */
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-ctas .btn{font-size:16px;padding:13px 22px}
+@media (max-width:760px){
+  .hero{padding:40px 0 36px}
+  .hero h1{font-size:32px}
+  .hero p.lead{font-size:17px}
+  .hero-ctas{flex-direction:column;gap:10px;margin-top:20px}
+  .hero-ctas .btn{width:100%;text-align:center;box-sizing:border-box}
+}
