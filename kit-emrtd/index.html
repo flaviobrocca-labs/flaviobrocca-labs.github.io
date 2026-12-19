@@ -25,18 +25,19 @@
 </div></div>
 
 <header class="hero"><div class="wrap">
-  <div class="kicker">Laboratorio · Prueba de concepto (PoC) · Onboarding seguro, bloque 1</div>
-  <h1>Laboratorio eMRTD: leer y verificar el chip de un DNI o pasaporte electrónico</h1>
-  <p class="lead">La prueba de concepto completa de la serie de YouTube: una app Android que lee el chip por NFC (BAC o PACE) y un servidor en Docker que verifica la autenticidad de lo leído con autenticación pasiva. Con la bitácora de cómo se construyó.</p>
+  <div class="kicker">Laboratorio eMRTD · Acelerador de implementación (PoC) · Onboarding seguro, bloque 1</div>
+  <h1>Leé y verificá el chip de DNI y pasaportes electrónicos (ICAO 9303) partiendo de una base probada, no desde cero</h1>
+  <p class="lead">La prueba de concepto completa de la serie: una app Android que lee el chip por NFC (BAC o PACE), un servidor en Docker que verifica las firmas con autenticación pasiva y una bitácora con <b>13 problemas reales resueltos</b> durante el desarrollo.</p>
+  <p class="sub" style="margin-top:6px">Hecho por <b>Flavio Brocca</b> · Más de 18 años en identidad digital · Ex CTO del RENAPER</p>
   <div class="chips">
     <span class="chip">ICAO 9303</span><span class="chip">Flutter · Android · NFC</span><span class="chip">FastAPI · Docker</span><span class="chip">BAC · PACE</span><span class="chip">Passive Authentication</span>
   </div>
   <div class="buy">
     <div class="price">USD 500<small>Pago único · una licencia por organización</small></div>
     <a id="btn-compra" class="btn" href="#" data-goatcounter-click="laboratorio-comprar">Comprar el Laboratorio</a>
-    <a class="btn sec" href="#incluye">Ver el alcance</a>
+    <a class="btn sec" href="#incluye">Ver el alcance técnico</a>
   </div>
-  <p class="note" id="nota-compra" style="margin-top:14px">El pago lo procesa Polar, que puede sumar impuestos según tu país. Antes de comprar, leé el alcance técnico.</p>
+  <p class="note" id="nota-compra" style="margin-top:14px">Acceso al repositorio privado de GitHub minutos después del pago. Uso en proyectos propios y de clientes. El pago lo procesa Polar, que puede sumar impuestos según tu país.</p>
 </div></header>
 
 <main>
@@ -52,16 +53,48 @@
   </div>
 </div></section>
 
+<section><div class="wrap">
+  <div class="kicker">Qué recibís</div>
+  <h2>Qué vas a encontrar al clonar el repositorio</h2>
+  <div class="grid2">
+    <div>
+      <ul>
+        <li><b>App lista para compilar:</b> pide la MRZ, negocia la apertura del chip, extrae la foto y muestra el resultado de la verificación en pantalla.</li>
+        <li><b>Respuesta en JSON:</b> el servidor devuelve qué grupos de datos verificó, la foto convertida y el estado de la firma del emisor, con el motivo si algo falla.</li>
+        <li><b>Código separado por capas</b> y documentado, para integrarlo en tu flujo.</li>
+      </ul>
+    </div>
+    <pre class="mono" style="background:#0b1530;color:#dbe4f7;padding:16px 18px;border-radius:10px;font-size:13px;line-height:1.55;margin:0">kit-emrtd-reader/
+├── app/        # Flutter + dmrtd: NFC, BAC/PACE, DG1, DG2, EF.SOD
+├── backend/    # FastAPI + pymrtd en Docker
+│   └── certs/csca/   # tus certificados raíz (CSCA)
+├── docs/
+│   ├── BITACORA.md            # horas, decisiones, 13 problemas
+│   ├── protocolo_lectura_chip.md
+│   ├── pmv_a_produccion.md
+│   └── guia_escalabilidad.md
+├── README.md
+└── LICENSE.md</pre>
+  </div>
+</div></section>
+
 <section id="incluye"><div class="wrap">
   <div class="kicker">Antes de comprar</div>
   <h2>Alcance técnico</h2>
   <div class="grid2">
     <div class="card ok">
-      <h3>✓ Incluye</h3>
+      <h3>✓ Qué te llevás listo para usar</h3>
       <ul>
         <li><b>App Android (Flutter + <span class="mono">dmrtd</span>):</b> conexión NFC, negociación BAC o PACE según lo que anuncia el chip (<span class="mono">EF.CardAccess</span>), lectura de DG1 (datos), DG2 (foto) y EF.SOD, resultado en JSON.</li>
         <li><b>Servidor (Python/FastAPI en Docker, <span class="mono">pymrtd</span>):</b> autenticación pasiva completa (hashes, firmante DSC, firma y cadena hasta el CSCA), conversión de la foto JPEG2000 → JPEG y lista de los DG declarados en el SOD (indica, por ejemplo, si el documento soporta autenticación activa).</li>
-        <li><b>Bitácora:</b> cronología, tiempo invertido, decisiones y 13 problemas reales resueltos, con su causa y su solución. Por ejemplo: la antena NFC y el "Polling tag timeout", la foto del chip en JPEG2000, el HTTP sin cifrar bloqueado desde Android 9 (API 28) y la licencia de <span class="mono">dmrtd</span>, que es LGPL-3.0 y no Apache 2.0.</li>
+        <li><b>Bitácora de ingeniería:</b> cronología, tiempo invertido, decisiones y 13 problemas reales resueltos durante el desarrollo, con su causa y su solución. Entre ellos:
+          <ul style="margin-top:4px">
+            <li>"Polling tag timeout": dónde está la antena NFC en un teléfono real.</li>
+            <li>Cortes de comunicación al leer la foto (DG2) y cómo evitarlos.</li>
+            <li>La foto del chip en JPEG2000, que Flutter no muestra.</li>
+            <li>El HTTP sin cifrar bloqueado desde Android 9 (API 28).</li>
+            <li>La licencia de <span class="mono">dmrtd</span>: LGPL-3.0, no Apache 2.0.</li>
+          </ul></li>
         <li><b>Documentación:</b> el protocolo por dentro, del prototipo a producción (componente por componente) y guía de escalabilidad.</li>
         <li><b>Licencia comercial por organización:</b> uso en proyectos propios y de clientes, sin límite de proyectos.</li>
       </ul>
@@ -69,7 +102,7 @@
     <div class="card no">
       <h3>Fuera del alcance, por diseño</h3>
       <ul>
-        <li><b>Trust store configurable, sin certificados precargados:</b> los certificados raíz (CSCA) los cargás vos desde una fuente oficial que controlás. Sin el CSCA del país, el resultado es "no válido" con el motivo, aunque hashes y firma estén bien.</li>
+        <li><b>Trust store configurable, sin certificados precargados:</b> cargás las CSCA que tu organización obtenga de la fuente oficial. Sin el CSCA del país, el resultado es "no válido" con el motivo, aunque hashes y firma estén bien.</li>
         <li><b>Entrada manual de la MRZ:</b> los tres datos para abrir el chip se tipean, para aislar la capa NFC y criptográfica.</li>
         <li><b>TLS, autenticación y límites</b> a cargo de tu infraestructura: el servidor corre en red local por HTTP.</li>
         <li><b>Huellas e iris</b> (DG3 / DG4): requieren Extended Access Control con certificados que solo otorga el país emisor.</li>
@@ -124,12 +157,18 @@
   <table>
     <tr><th style="width:34%"></th><th>Detalle</th></tr>
     <tr><td><b>Plazo</b></td><td>14 días desde la compra.</td></tr>
-    <tr><td><b>Corresponde si…</b></td><td>El Laboratorio no hace lo que se describe en "Incluye" usando los requisitos indicados (por ejemplo, el servidor no levanta, la app no compila o no lee un documento ICAO 9303 compatible), y el problema no se resuelve con la documentación y las indicaciones que te envíe.</td></tr>
+    <tr><td><b>Corresponde si…</b></td><td>El Laboratorio no hace lo que se describe en "Qué te llevás listo para usar" usando los requisitos indicados (por ejemplo, el servidor no levanta, la app no compila o no lee un documento ICAO 9303 compatible), y el problema no se resuelve con la documentación y las indicaciones que te envíe.</td></tr>
     <tr><td><b>No corresponde si…</b></td><td>Cambiaste de opinión; esperabas algo de la lista "Fuera del alcance"; o el teléfono no tiene NFC o su NFC no permite leer documentos (IsoDep).</td></tr>
     <tr><td><b>Cómo pedirlo</b></td><td>Escribí a <a href="mailto:flaviobrocca@gmail.com?subject=Laboratorio%20eMRTD%20-%20reembolso"><b>flaviobrocca@gmail.com</b></a> con el número de orden de Polar y una descripción del problema (qué paso falla y qué mensaje aparece).</td></tr>
     <tr><td><b>Qué pasa al reembolsar</b></td><td>Se devuelve el pago por Polar, se quita el acceso al repositorio y termina la licencia: tenés que borrar las copias del Laboratorio.</td></tr>
   </table>
   <p class="sub">Esta política no limita los derechos del consumidor que la ley de tu país no permita renunciar.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Antes de comprar</div>
+  <h2>¿Dudas técnicas antes de comprar la licencia?</h2>
+  <p>Escribime a <a href="mailto:flaviobrocca@gmail.com?subject=Laboratorio%20eMRTD%20-%20consulta"><b>flaviobrocca@gmail.com</b></a> contando tu caso de uso: qué documento querés leer, en qué tipo de proyecto y qué necesitás verificar.</p>
 </div></section>
 
 </main>
