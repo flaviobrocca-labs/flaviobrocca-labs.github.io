@@ -83,3 +83,14 @@ footer a{color:#dbe4f7}
 .btn.btn-2l{display:inline-flex;flex-direction:column;justify-content:center;line-height:1.15}
 .btn.btn-2l small{font-size:12.5px;font-weight:600;opacity:.85;margin-top:3px}
 @media (max-width:760px){.btn.btn-2l{align-items:center}}
+
+/* Botones de la primera pantalla con varios enlaces (30/12) */
+.btn.btn-multi{cursor:default}
+.btn.btn-multi:hover{background:transparent}
+.btn-multi .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btn-multi .opts a,.btn-multi .opts .off{color:var(--navy);background:var(--cyanl);text-decoration:none;font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:7px}
+.btn-multi .opts a:hover{background:#5fe0ff}
+.btn-multi .opts .off{background:#3a4a72;color:#c9d3ea;cursor:default}
+@media (max-width:760px){.btn-multi .opts{justify-content:center}}
+.btn.btn-lab{border:2px solid var(--cyanl)}
+.btn-lab small{color:var(--cyanl);opacity:1}
