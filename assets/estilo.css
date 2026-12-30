@@ -94,3 +94,5 @@ footer a{color:#dbe4f7}
 @media (max-width:760px){.btn-multi .opts{justify-content:center}}
 .btn.btn-lab{border:2px solid var(--cyanl)}
 .btn-lab small{color:var(--cyanl);opacity:1}
+@media (min-width:761px){.hero-ctas{display:grid;grid-template-columns:repeat(3,1fr)}.hero-ctas .btn{padding:13px 18px}}
+.btn.btn-multi{justify-content:flex-start}
